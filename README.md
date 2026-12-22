@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://colab.research.google.com/github/M1rwana12/access-gap/blob/main/access_gap.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
-  <a href="https://htmlpreview.github.io/?https://github.com/M1rwana12/access-gap/blob/main/output/access_gap_map.html"><img src="https://img.shields.io/badge/%D0%BC%D0%B0%D0%BF%D0%B0-%D0%B2%D1%96%D0%B4%D0%BA%D1%80%D0%B8%D1%82%D0%B8_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-238b45?logo=leaflet&logoColor=white" alt="Мапа онлайн"></a>
+  <a href="https://m1rwana12.github.io/access-gap/output/access_gap_map.html"><img src="https://img.shields.io/badge/%D0%BC%D0%B0%D0%BF%D0%B0-%D0%B2%D1%96%D0%B4%D0%BA%D1%80%D0%B8%D1%82%D0%B8_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-238b45?logo=leaflet&logoColor=white" alt="Мапа онлайн"></a>
   <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white" alt="pandas">
   <img src="https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white" alt="NumPy">
@@ -33,8 +33,7 @@
   <a href="#issues">Проблеми в даних</a> ·
   <a href="#method">Методологія</a> ·
   <a href="#eda">EDA</a> ·
-  <a href="#sensitivity">Чутливість</a> ·
-  <a href="#video">Відео</a>
+  <a href="#sensitivity">Чутливість</a>
 </p>
 
 ---
@@ -75,7 +74,7 @@
 ## 🗺️ Мапа
 
 <p align="center">
-  <a href="https://htmlpreview.github.io/?https://github.com/M1rwana12/access-gap/blob/main/output/access_gap_map.html">
+  <a href="https://m1rwana12.github.io/access-gap/output/access_gap_map.html">
     <img src="assets/map_preview.jpg" alt="Інтерактивна мапа: зони за індексом, топ-5 з синьою рамкою" width="100%">
   </a>
   <br><sub>Натисніть на зображення, щоб відкрити інтерактивну мапу. Файл: <a href="output/access_gap_map.html"><code>output/access_gap_map.html</code></a></sub>
@@ -88,8 +87,8 @@
 ## 🚀 Як запустити
 
 1. Натисніть **Open in Colab** вгорі.
-2. **Runtime → Restart session and run all**. Ноутбук сам встановить `ipytest` (першою клітинкою) і завантажить
-   усі дані за посиланнями. Нічого вручну завантажувати не треба, `drive.mount` не використовується.
+2. **Runtime → Restart session and run all**. Перша клітинка `!pip install` встановить `ipytest` і `folium`, далі ноутбук
+   сам завантажить усі дані за посиланнями. Нічого вручну завантажувати не треба, `drive.mount` не використовується.
 3. Результати з'являться в ноутбуці й у папці `output/`.
 
 ```mermaid
@@ -278,11 +277,6 @@ access-gap/
 * Відстань — по прямій, а не пішохідним маршрутом; реальна дорога довша на ~20–40%.
 * Staten Island Railway врахована як метро, бо вона є у файлі станцій.
 * Оцінки населення з двох джерел мають різні роки, тому 4 заповнені значення — наближені.
-
-<a id="video"></a>
-## 🎥 Відео-захист
-
-Посилання на відео (Google Drive): _додати після запису_
 
 ---
 
