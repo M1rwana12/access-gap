@@ -5,18 +5,26 @@ title: Access Gap · New York City
 ![Access Gap · New York City](assets/banner.png)
 
 **Де в Нью-Йорку найважче дістатися до метро й парків** — індивідуальне завдання з курсу
-Python Programming for AI tasks (SET University). Автор: Сенчишен Андрій, група 6.
+Python Programming for AI tasks (SET University). Виконав: Сенчишен Андрій, група 6.
 
 * 🗺️ [Інтерактивна мапа 5 зон](output/access_gap_map.html)
 * 📓 [Відкрити ноутбук у Colab](https://colab.research.google.com/github/M1rwana12/access-gap/blob/main/access_gap.ipynb)
 * 📄 [Репозиторій з повним описом: дані, проблеми в даних, методологія, результат](https://github.com/M1rwana12/access-gap)
 
-| # | Зона | Мешканців | До метро | До парку ≥ 5 акрів | Що робити |
-|:-:|---|--:|--:|--:|---|
-| 1 | 11434 South Jamaica / Springfield Gardens | 65 989 | 3.98 км | 1.70 км | шатл до Howard Beach-JFK + новий парк |
-| 2 | 11429 Queens Village | 31 780 | 4.26 км | 2.68 км | шатл до Jamaica-179 St + новий парк |
-| 3 | 11411 Cambria Heights | 20 930 | 4.52 км | 2.84 км | шатл до Jamaica-179 St + новий парк |
-| 4 | 11234 Bergen Beach / Marine Park | 95 666 | 3.91 км | 0.37 км | шатл до Avenue U |
-| 5 | 11004 Bellerose / Little Neck | 19 226 | 7.30 км | 2.13 км | шатл до Jamaica-179 St + новий парк |
+Далі ніж 1 км від метро живуть **1 959 664 людини — 23.2% міста**. Медіана по місту — 0.48 км до метро
+і 0.59 км до парку; у кожній з обраних зон до метро щонайменше у 8 разів далі.
 
-![Мапа](assets/map_preview.jpg)
+| | Зона | Мешканців | До метро | До парку ≥ 5 акрів | Індекс | Що робити |
+|:-:|---|--:|--:|--:|--:|---|
+| 🥇 | **11434** South Jamaica / Springfield Gardens | 65 989 | 3.98 км | 1.70 км | 83.9 | шатл до Howard Beach-JFK + новий парк |
+| 🥈 | **11429** Queens Village | 31 780 | 4.26 км | 2.68 км | 78.5 | шатл до Jamaica-179 St + новий парк |
+| 🥉 | **11411** Cambria Heights | 20 930 | 4.52 км | 2.84 км | 75.6 | шатл до Jamaica-179 St + новий парк |
+| 4 | **11234** Bergen Beach / Marine Park | 95 666 | 3.91 км | 0.37 км | 75.2 | шатл до Avenue U |
+| 5 | **11004** Bellerose / Douglaston-Little Neck | 19 226 | 7.30 км | 2.13 км | 75.1 | шатл до Jamaica-179 St + новий парк |
+
+Один шатл до **Jamaica-179 St** обслуговує одразу три сусідні зони (72 тис. мешканців) — з нього варто почати.
+Зона 11434 потрапляє в топ-5 у **27 із 30** сценаріїв аналізу чутливості.
+
+[![Мапа: зони за індексом, топ-5 з синьою рамкою. Натисніть, щоб відкрити інтерактивну мапу](assets/map_preview.jpg)](output/access_gap_map.html)
+
+<sub>Натисніть на зображення, щоб відкрити інтерактивну мапу.</sub>
