@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white" alt="pandas">
   <img src="https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white" alt="NumPy">
   <img src="https://img.shields.io/badge/Folium-77B829?logo=leaflet&logoColor=white" alt="Folium">
-  <img src="https://img.shields.io/badge/%D1%82%D0%B5%D1%81%D1%82%D0%B8-9%20passed-2ea44f?logo=pytest&logoColor=white" alt="9 тестів пройдено">
+  <img src="https://img.shields.io/badge/%D1%82%D0%B5%D1%81%D1%82%D0%B8-14%20passed-2ea44f?logo=pytest&logoColor=white" alt="14 тестів пройдено">
   <img src="https://img.shields.io/badge/Run%20all-%D0%B1%D0%B5%D0%B7%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%BB%D0%BE%D0%BA-2ea44f" alt="Run all без помилок">
 </p>
 
@@ -27,6 +27,7 @@
 <p align="center">
   <a href="#task">Задача</a> ·
   <a href="#result">Результат</a> ·
+  <a href="#recommend">Рекомендації</a> ·
   <a href="#map">Мапа</a> ·
   <a href="#run">Запуск</a> ·
   <a href="#data">Дані</a> ·
@@ -70,6 +71,23 @@
   а до метро 3.9 км. Для шатла це найкорисніше місце: він охопить найбільше людей.
 * **11434** — найстійкіший вибір: вона в топ-5 у **27 із 30** сценаріїв аналізу чутливості.
 
+<a id="recommend"></a>
+## 🚌 Рекомендації для міста
+
+Ноутбук формує їх автоматично (функція `recommend_actions`): якщо до метро далі за 1 км — шатл до найближчої
+станції; якщо до парку ≥ 5 акрів далі за 1 км — новий парк чи сквер. Таблиця —
+[`output/recommendations.csv`](output/recommendations.csv).
+
+| Маршрут шатла | Зони | Мешканців | Відстань до станції |
+|---|---|--:|--:|
+| **→ Jamaica-179 St** (лінія F) | 11429 Queens Village · 11411 Cambria Heights · 11004 Bellerose | 71 936 | 4.3–7.3 км |
+| **→ Howard Beach-JFK Airport** (лінія A) | 11434 South Jamaica / Springfield Gardens | 65 989 | 4.0 км |
+| **→ Avenue U** (лінія Q) | 11234 Bergen Beach / Marine Park | 95 666 | 3.9 км |
+
+* Один маршрут до **Jamaica-179 St** обслуговує одразу три сусідні зони — з нього варто почати.
+* **Нові парки або сквери** потрібні в 11434, 11429, 11411 і 11004: великий парк там за 1.7–2.8 км.
+  У 11234 парк не потрібен — Marine Park за 0.4 км.
+
 <a id="map"></a>
 ## 🗺️ Мапа
 
@@ -91,6 +109,23 @@
    сам завантажить усі дані за посиланнями. Нічого вручну завантажувати не треба, `drive.mount` не використовується.
 3. Результати з'являться в ноутбуці й у папці `output/`.
 
+<details>
+<summary><b>💻 Запуск на своєму комп'ютері (без Colab)</b></summary>
+
+```bash
+git clone https://github.com/M1rwana12/access-gap.git
+cd access-gap
+pip install -r requirements.txt
+jupyter notebook access_gap.ipynb
+```
+Потрібен Python 3.10+ та інтернет: дані завантажуються за посиланнями.
+</details>
+
+**Якість коду.** 14 тестів (`%%ipytest`) перевіряють і окремі розрахунки, і головні функції очищення,
+чутливості та рекомендацій на маленьких таблицях з відомими проблемами. Після очищення окрема клітинка
+перевіряє якість даних (координати, райони, дублікати, площі, індекси, населення) і зупиняє ноутбук,
+якщо щось не так. Усі функції мають анотації типів і опис. Розрахунки без `iterrows` і циклів по рядках.
+
 ```mermaid
 flowchart LR
     A["📥 Дані<br/>DATA_URL + NYC Health"] --> B["🧹 Очищення<br/>clean_parks · clean_subway<br/>clean_population"]
@@ -108,6 +143,9 @@ access-gap/
 ├── README.md                 # цей файл
 ├── AI_LOG.md                 # як використовувався ШІ
 ├── access_gap.ipynb          # єдиний ноутбук: PARAMS → функції → тести → аналіз
+├── requirements.txt          # бібліотеки для запуску поза Colab
+├── index.md                  # головна сторінка GitHub Pages
+├── LICENSE                   # MIT
 ├── assets/                   # банер, аватар, прев'ю мапи для README
 └── output/
     ├── access_gap_map.html            # інтерактивна мапа (Folium)
@@ -115,6 +153,7 @@ access-gap/
     ├── eda_q2_subway_vs_park.png      # EDA, питання 2
     ├── sensitivity_frequency.png      # аналіз чутливості
     ├── sensitivity_top5.csv           # топ-5 у кожному з 30 сценаріїв
+    ├── recommendations.csv            # що робити з кожною зоною топ-5
     └── data_issues.csv                # журнал проблем у даних
 ```
 </details>
@@ -277,6 +316,12 @@ access-gap/
 * Відстань — по прямій, а не пішохідним маршрутом; реальна дорога довша на ~20–40%.
 * Staten Island Railway врахована як метро, бо вона є у файлі станцій.
 * Оцінки населення з двох джерел мають різні роки, тому 4 заповнені значення — наближені.
+
+## 📜 Ліцензія
+
+Код — [MIT](LICENSE). Дані належать їхнім джерелам: пакет даних курсу
+([masters24-cloud/set-python-hackathon-data](https://github.com/masters24-cloud/set-python-hackathon-data)) і відкриті
+дані NYC Department of Health ([nychealth/coronavirus-data](https://github.com/nychealth/coronavirus-data)).
 
 ---
 
