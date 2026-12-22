@@ -97,10 +97,8 @@ flowchart LR
     A["📥 Дані<br/>DATA_URL + NYC Health"] --> B["🧹 Очищення<br/>clean_parks · clean_subway<br/>clean_population"]
     B --> C["📏 Відстані<br/>гаверсинус, матриці NumPy"]
     C --> D["🧮 Індекс<br/>inaccessibility_index"]
-    D --> E["🏆 Топ-5"]
-    D --> F["📊 EDA"]
-    E --> G["🗺️ Мапа Folium"]
-    D --> H["🔁 Чутливість<br/>30 сценаріїв"]
+    D --> E["🏆 Топ-5 · 📊 EDA<br/>🗺️ мапа Folium"]
+    E --> F["🔁 Чутливість<br/>30 сценаріїв"]
 ```
 
 <details>
